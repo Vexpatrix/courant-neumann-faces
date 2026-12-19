@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: If you use this repository, please cite the manuscript archived on Zenodo.
+title: Courant-sharp eigenvalues on tetrahedra with Neumann faces
+authors:
+- family-names: Duncan
+  given-names: Daniel
+  orcid: https://orcid.org/0009-0007-4983-5980
+repository-code: https://github.com/Vexpatrix/courant-neumann-faces
+license: CC-BY-4.0
+keywords:
+- Nodal domains
+- Mixed boundary conditions
+- Neumann Laplacian
+- Weyl alcoves
+- Mixed area
+- Courant-sharp eigenvalues
+- Spectral geometry
+- Laplacian eigenvalues
+- Courant's nodal domain theorem
+- Faber-Krahn inequality
+- Pleijel's theorem
+preferred-citation:
+  type: unpublished
+  title: Courant-sharp eigenvalues on tetrahedra with Neumann faces
+  authors:
+  - family-names: Duncan
+    given-names: Daniel
+    orcid: https://orcid.org/0009-0007-4983-5980
+  date-published: '2026-12-19'
+  year: 2026
+  doi: 10.5281/zenodo.25402781
+  url: https://doi.org/10.5281/zenodo.25402781
+  notes: Preprint deposited on Zenodo.

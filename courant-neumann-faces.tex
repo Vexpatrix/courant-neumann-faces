@@ -1,0 +1,1048 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,tikz}
+\definecolor{accent}{RGB}{36,71,93}
+\definecolor{tint}{RGB}{225,236,243}
+\usepackage[colorlinks,allcolors=accent]{hyperref}
+\hypersetup{pdfauthor={Daniel Duncan},pdftitle={Courant-sharp eigenvalues on tetrahedra with Neumann faces}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\raggedbottom
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\title{\textcolor{accent}{Courant-sharp eigenvalues on tetrahedra with Neumann faces}}
+\author{Daniel Duncan\\[2pt]\normalsize Independent Researcher\\
+\normalsize\href{mailto:authordanielduncan@gmail.com}{authordanielduncan@gmail.com}}
+\date{19 December 2026\\[4pt]\small\doi{10.5281/zenodo.25402781}}
+\begin{document}
+\maketitle
+\begin{abstract}
+On an ordered cube in three dimensions put Neumann conditions on
+the two faces where coordinates agree and Dirichlet conditions on
+the ends. Precisely the first three eigenvalues are Courant-sharp.
+I give complete lists for all four mixed reflection problems with
+one or two Neumann faces on irreducible crystallographic
+tetrahedra. For the three wholly Neumann problems I obtain finite
+lists through specified energies. The main estimate counts sign
+regions on a face by combining a mixed-area bound for critical
+points with the winding of the gradient. On the ordinary Neumann
+cube of side $\pi$ it excludes every energy above 50.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Nodal domains, mixed boundary conditions, Neumann Laplacian, Weyl alcoves, mixed area.
+
+\section{Introduction}
+Fold a cube by sorting its three coordinates. A Dirichlet condition
+on the outside of the cube leaves two Dirichlet faces on the
+tetrahedron. A symmetric eigenfunction supplies Neumann conditions
+on the other two. In this problem the third eigenvalue is sharp.
+Interchange the two pairs of conditions and it ceases to be sharp.
+
+Write $C$ for $0<\theta_3<\theta_2<\theta_1<\pi$. Call
+$\theta_3=0$ and $\theta_1=\pi$ the ends and the other two faces
+the order faces. For $B$ replace $\theta_1<\pi$ by
+$\theta_1+\theta_2<2\pi$. The energy $E$ is the eigenvalue of
+$-\Delta$ in these angles. Number from one with multiplicity,
+including zero where present. A level is Courant-sharp when the
+number of nodal domains of some real eigenfunction equals its first
+index $n$.
+
+\begin{theorem}\label{mixed}
+For the following mixed problems the lists are complete. Impose
+Dirichlet conditions on the unlisted faces.
+\end{theorem}
+\begin{center}
+\begin{tabular}{@{}cllcc@{}}
+\toprule
+ & Tetrahedron & Neumann faces & Sharp indices & Sharp energies\\
+\midrule
+$H$ & $C$ & Lower end & $1,2$ & $35/4,59/4$\\
+$X$ & $B$ & $\theta_3=0$ & $1,2$ & $5,35/4$\\
+$E_0$ & $C$ & Both ends & $1,2$ & $5,10$\\
+$W$ & $C$ & Both order faces & $1,2,3$ & $3,6,9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At angle $\pi/m$ the two reflection signs must agree when $m$
+is odd. This follows by taking the $m$th power of the product,
+and the Coxeter relations suffice. The classes of linked walls
+have sizes $4$ in $A_3$, $3,1$ in $B_3$ and $2,1,1$ in $C_3$.
+The ends of $C$ are equivalent. This explains the scope of
+Theorem~\ref{mixed}. Problems with three Neumann faces remain
+outside it.
+
+For $A_3$ use decreasing angles of sum zero in $\R^4$ with spread
+less than $2\pi$. I write $A,B,C$ for the three alcoves with all
+faces Neumann when no conditions are specified.
+
+\begin{theorem}\label{finite}
+Within the indicated closed energy ranges the lists are complete.
+\begin{center}
+\begin{tabular}{@{}lrrlc@{}}
+\toprule
+Type & $E\le$ & Indices through & Sharp indices & Sharp energies\\
+\midrule
+$A$ &20&59&$1,2,5$&$0,3/4,2$\\
+$B$ &14&24&$1,2,4$&$0,3/4,2$\\
+$C$ &50&61&$1,2,3,4$&$0,1,2,3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+Helffer and Persson Sundqvist give a complete classification on
+the Neumann square \cite[Theorem 1.1]{HPS}. On a square one can
+count the zeros of a trace on an interval. On a tetrahedron the
+trace itself has nodal domains, including some that meet none of
+the edges. Those are the regions for which the critical points
+will be needed.
+
+Consider a domain which meets the interior of a face in two
+separate patches of strict sign. The two patches may join well
+inside the tetrahedron. Counting them as two domains would be
+unsafe if we wanted an exact count. For an upper bound we can
+afford to pay twice for the same domain. What we must guard
+against is a domain which has gone uncounted because its entire
+trace lies inside a face.
+
+The boundary also explains the difference in range between
+the two theorems.
+A domain with zero trace everywhere on the boundary has the usual
+lower volume bound. One touching a Neumann face can cost half as
+much. One touching a corner can be cheaper still. In Section 3 I
+count the opportunities for this to happen. Section 4 uses the
+same estimate on the unfolded cube. Sections 5 and 6 give explicit
+functions, including two families in arbitrary rank. The final
+sections give the finite, computer-assisted part of the proof.
+
+\section{The spectrum and an involution}
+Nodal domains are the components of the nonzero set in the open
+tetrahedron. Restrict the eigenfunction to each domain and extend
+by zero. A segment from the domain to an exterior point meets
+a zero, so the Lipschitz estimate for the reflected eigenfunction
+holds also for the restriction. Its weak gradient is the original
+one inside and zero almost everywhere outside. The restriction
+has zero trace on the Dirichlet faces. Testing the weak equation
+against it gives the original Rayleigh quotient. If there were more
+than $n$ domains we could combine $n$ restrictions to be orthogonal
+to the lower spectrum. The minimum principle would make this an
+eigenfunction vanishing on another domain. Unique continuation
+rules this out. Positivity of the first eigenfunction and
+orthogonality settle the first two indices.
+
+Suppose an isometric involution preserves the boundary conditions
+and acts on the function by a sign. Compare the half-turn of the
+Neumann square \cite[Lemmas 3.1 and 3.3]{HPS}.
+The involution takes a domain to itself or to a second domain.
+In the second case use a single restriction to the union, keeping
+the original values on both pieces. This leaves the restriction
+in the same sign space as the eigenfunction. We can now omit a
+whole orbit and repeat the argument in that space. The number
+of orbits is at most the first index $s$ in the sign space.
+Each orbit would contribute two domains if none were invariant. Thus for $I$ invariant domains
+\begin{equation}\label{invol}
+ \nu\le 2s-I .
+\end{equation}
+An odd function has even count. A nonzero value at a fixed point
+forces an invariant domain.
+
+On $C$ separate variables before sorting. Use determinants of
+cosines for $H,E_0$ and a permanent of sines for $W$. These
+are the alternating cosine and symmetric sine functions of
+Klimyk and Patera \cite[Eqs.~(4) and (5)]{KP}, with
+$x_i=\theta_i/(2\pi)$. The frequency triples and energies are
+\[
+\begin{array}{c|l}
+ H&\text{distinct positive half-odd-integers}\\
+ E_0&\text{distinct nonnegative integers}\\
+ X&\text{either of the preceding two sets}\\
+ W&\text{positive integers with repetitions allowed}
+\end{array}
+\qquad E=k_1^2+k_2^2+k_3^2 .
+\]
+Take each unordered triple once. On $X$ reflection in
+$\theta_1=\pi$ splits the space into the even $E_0$ and odd $H$
+problems. This proves completeness on the double as well. For the even part the
+new wall has zero normal derivative, and for the odd part it
+has zero value. Squaring a half-odd-integer gives an integer
+plus $1/4$. Hence the two spectra are disjoint modulo one and
+even at a multiple level we use only one of the two determinants.
+
+For the wholly Neumann alcoves use even reflection as in B\'erard
+\cite[Proposition 12]{Ber} and Hoshikawa and Urakawa
+\cite[Theorem 2.2]{HU}. On the coroot torus invariance
+makes the Fourier coefficients constant on each orbit. In $A$
+take decreasing, possibly tied, integral quadruples with the mean
+subtracted. In $B$ take signed permutations of integral or
+half-odd-integral triples. In $C$ use just the integral triples.
+Here too the energy is squared length. Take one distinct orbit
+sum per dominant weight and real and imaginary parts for conjugate
+pairs. The translation lattices in units of $2\pi$ are the
+zero-sum integral lattice, the even-sum integral lattice and
+$\Z^3$, respectively. They follow by composing the affine
+reflection with its parallel linear reflection and taking
+conjugates.
+
+Reversing and complementing the angles on $C$ acts by
+$(-1)^{E+1}$ in $E_0,W$ and by $(-1)^E$ for Neumann conditions.
+In $B$ reflection in $\theta_1=\pi$ gives the parity of a doubled
+frequency. In $A$ translate by $2\pi(1,1,-1,-1)/2$ and fold back.
+The parity is that of any frequency numerator over four. These
+give the sector counts used in \eqref{invol}.
+
+For example, complementing the three angles in a cosine
+determinant with integral frequencies multiplies its columns
+by $(-1)^{k_j}$. Restoring the order interchanges the first
+and last rows, introducing one more minus sign. In the sine
+permanent each column contributes $(-1)^{k_j+1}$ and the row
+exchange costs nothing. This is why the two answers agree.
+In $A$ the four numerators are congruent modulo four and sum
+to zero. The translation multiplies a term of frequency $w$
+by $\exp(2\pi i(w_1+w_2))$, giving the asserted common sign.
+
+\section{Counting the regions on a face}
+Put $y=\sqrt E$, $a=4\pi^4/(3y^3)$ and $R=|T|/a$ for $E>0$.
+The ball of first eigenvalue $E$ has volume $a$. Thus
+$R=y^3/(8\pi)$ on $C$ and twice this on $B$.
+A contact means nonzero trace on an open part of a face. If
+the contacted mirrors generate a group of order $g$, reflect
+the zero-extended nodal restriction evenly into its $g$ chambers.
+The copies have disjoint interiors, match on the used faces and
+have zero trace on the remaining outer faces. Integration by
+parts on the separate chambers cancels the traces on a common
+face. The reflected restriction therefore extends by zero to
+an $H^1$ function on space, with the same quotient and $g$
+times the nonzero volume. Faber--Krahn gives volume at least
+$a/g$ for the original domain.
+
+Suppose the Neumann traces have in total at most $b$ sign regions.
+Near a point of
+nonzero trace, all sufficiently close interior points have its
+sign and connect in a small ball intersected with the tetrahedron.
+Thus the adjacent domain is locally constant on the trace
+region, and by connectedness is the same throughout it. A domain with zero,
+one or two contacts has deficit from one unit of volume at most
+$0,1/2,1$, respectively. In $W$ two contacts give $g=6$.
+Consequently
+\begin{equation}\label{face}
+ \nu\le R+b/2,\qquad 5\nu\le6R+2b\quad\hbox{in the case of $W$ for the second bound}.
+\end{equation}
+The inequalities hold for any subcollection upon replacing $R$
+by its available volume divided by $a$. We may leave the entire
+boundary allowance to that subcollection.
+
+To check the second inequality separately, let $j$ count the
+order faces used by a domain $D$. For $j=0,1,2$ the respective
+lower bounds for $|D|/a$ are $1,1/2,1/6$. In each case
+\[
+             6|D|/a+2j\ge5.
+\]
+Sum over the chosen domains. A face used by two different
+domains must supply two different regions, so $\sum j\le b$.
+We will want this freedom to choose the domains after part
+of the tetrahedron has been accounted for.
+
+\subsection{The extrema that have to be counted}
+A region touching an edge in an interval of strict sign can
+be counted from the restriction to the edge. Now draw a small
+closed oval of zeros in the interior of the face. It can cut
+off a region without changing a single edge value. Inside the
+oval the function must attain a maximum or a minimum. I shall
+bound the number of extrema using both components of the
+gradient.
+
+Put $u_i=\cos\theta_i$. On a square let $P$ be a polynomial and
+$K_i$ the convex hull of zero and all the rectangles from zero to
+the exponent vectors of its $i$th derivative. Denote area by
+vertical bars. Set
+\[
+ M=|K_1+K_2|-|K_1|-|K_2|,\qquad
+ w=\min_i\left\lfloor\frac12\sum_{\text{sides }S}
+       \deg_S(\partial_i P)\right\rfloor ,
+\]
+using degree zero for a constant or identically zero restriction.
+
+\begin{lemma}\label{trapped}
+At most $\lfloor(M+w)/2\rfloor$ sign regions miss nonzero
+boundary trace. The same assertion holds on a triangle with its
+three sides in the degree sum.
+\end{lemma}
+\begin{proof}
+Take a positive point of value $b_0$ in such a region. The part
+of the region where $P\ge b_0/2$ is compactly contained in it.
+A limit point on the boundary of the square would have positive
+trace, and an interior limit point of positive value still belongs
+to the region. A perturbation smaller than $b_0/8$ on the square
+therefore has a maximum in the interior of this compact set.
+For a negative region apply the argument to $-P$.
+
+Add $a_1u_1+a_2u_2$ to $P$. We can choose $(a_1,a_2)$ sufficiently
+small for any finite selection of the regions at once. Avoid the
+negatives of the critical values of $\nabla P$ and of the image
+of the boundary. The first exceptional set has area zero by Sard's theorem.
+The second is a finite union of smooth curve images and
+also has area zero. The perturbed gradient $g$
+then has simple interior zeros and no boundary zeros. Also avoid
+the finitely many values that would give a zero of a component
+at a vertex, a constant zero on a side or a multiple root on
+a side. For the last condition take the critical values of the
+nonconstant univariate restrictions.
+
+Each simple zero is isolated even over $\mathbb C$, by the
+nonzero Jacobian. Translate the axes to put the counted zeros in
+$(\mathbb C^\times)^2$. The binomial theorem keeps the new
+exponents in the indicated rectangles. Bernstein's theorem
+\cite{Bern}, in the isolated-root form recalled in
+\cite[p.~1]{PS}, now gives at most $M$ such zeros, by monotonicity
+of mixed area. In this normalization two unit squares give $M=2$.
+Let $e$ and $s$ count extrema and saddles of the perturbed
+polynomial in the interior. We have just proved $e+s\le M$.
+Shrink the boundary circuit to small positive circles round
+the zeros of $g$. The local winding is the sign of the Hessian
+determinant, $+1$ at an extremum and $-1$ at a saddle. Thus
+the winding of the original circuit is $e-s$. Count signed crossings of the ray
+$g_1=0,\ g_2>0$ as we go once round the boundary counterclockwise.
+Only a change of $g_1$ from positive to negative can add one.
+Such changes account for half its zeros on the whole circuit,
+and there are at most as many zeros as the sum of the side degrees.
+The horizontal ray gives the same estimate with $g_2$. Thus the
+winding is at most $w$. We have $e-s\le w$, whence $2e\le M+w$.
+The selected regions trap distinct extrema. Since the bound is
+independent of the selection it applies to all the regions.
+\end{proof}
+
+The division by two matters. Counting all the critical points as
+possible maxima or minima spends the same allowance on the saddles.
+
+\subsection{The polynomials}
+Write $T_k(\cos t)=\cos kt$ and
+$U_k(\cos t)=\sin((k+1)t)/\sin t$. For $H$ remove the positive
+factors $\cos(\theta_i/2)$ in the open angle interval. The remaining
+polynomials start with $D_0=1,D_1=2u-1$. Each of the three
+families satisfies $P_{k+1}=2uP_k-P_{k-1}$.
+
+Expand a cosine determinant along the row of the zero angle.
+For example, if the
+three one-variable polynomials are $f,g,h$, each equal to one
+at $1$, subtract the first column from the other two. Up to
+sign the polynomial on the remaining two coordinates is
+\[
+ (g-f)(u)(h-f)(v)-(h-f)(u)(g-f)(v).
+\]
+It is antisymmetric on the square. The physical face occupies
+one of its triangular halves. Two sides $u=1$ or
+$v=1$ vanish, and the remaining two vanish at both endpoints.
+Hence for maximum polynomial index $K$ there are at most $2(K-1)$
+outer intervals. Any removed half-angle factor is nonzero on the
+open face, so we can count the polynomial regions up to their
+own boundary. The diagonal vanishes and the halves have identical
+counts. Every trapped region in one half has a distinct
+partner in the other. Each half also has just one outer side
+on which the trace can be nonzero. Thus we divide the
+trapped-region bound by two, rounding down, and add $K-1$. Use two such bounds in $E_0$ by reversal and in
+$X$ by cutting the face at the reflecting plane.
+
+For $W$ divide out $\prod\sin\theta_i$. On the two order faces
+use the \emph{same} polynomial $P(u,u,v)$ on the square. On one face the repeated cosine is the smaller
+of $u,v$, on the other it is the larger. We therefore need
+the sum of the two counts on the open halves. Cutting
+along the diagonal increases the count by at most the number of
+nonzero diagonal intervals. Indeed restoring each interval can
+join at most two regions. An identically zero diagonal is harmless.
+Add the four side degrees and the diagonal degree plus five to
+the trapped-region bound. All degrees and hulls can be taken
+over the union of the supports at the level, performing the
+restriction and cancellation for each basis polynomial first.
+
+\subsection{The infinite part of the comparison}
+For a determinant every exponent lies in the quadrant disk of
+radius $y$, since each of the two polynomial indices is at most
+the corresponding frequency. Differentiating moves the exponent
+one place to the left or one place down. Let $D_1,D_2$ be the
+intersections of the positive quadrant with the disks of radius
+$y$ centred at $(-1,0),(0,-1)$ respectively. Each contains with
+a point the rectangle from that point to zero. Thus $K_i\subset
+D_i$.
+
+Write $M(A,B)=|A+B|-|A|-|B|$. First enlarge the two arguments
+by monotonicity of mixed area. Only then estimate the area of
+their sum. If $D$ is the quadrant part of the disk of radius
+$2y$ centred at $(-1,-1)$, the triangle inequality gives
+$D_1+D_2\subset D$, so
+\[
+ M(K_1,K_2)\le M(D_1,D_2)\le |D|-|D_1|-|D_2|.
+\]
+This order matters because the individual areas enter with
+minus signs. Put $I(r)=\int_0^1\sqrt{r^2-t^2}\dd t$. Cutting
+one strip from a quarter disk gives $|D_i|=\pi y^2/4-I(y)$.
+For $D$ remove two strips and put back their common unit
+square. Here $y\ge\sqrt2$, so the whole square fits. It follows
+that
+\[
+ M\le\frac{\pi y^2}2+1-2\big(I(2y)-I(y)\big)
+       \le\frac{\pi y^2}2-2y+1.
+\]
+Indeed the difference of the integrands is at least its value
+$y$ at zero. Each of the four side degrees of a derivative is
+at most $y$, so $w\le2y$. The linear terms cancel. Allow at most
+$\pi E/4+1$ trapped regions on the square, or, after halving
+and allowing for the outer intervals, the convenient upper
+bound $\pi E/8+y+3/2$ on one triangular face.
+
+For $W$ use the ellipse $i^2/2+j^2\le E$ in the positive quadrant,
+by Cauchy--Schwarz on the two repeated arguments. Both derivative
+polygons lie in it. Twice its area is $\pi\sqrt2 E/2$.
+The three side degrees of either derivative on a triangular half
+are bounded by $y,\sqrt2y,\sqrt3y$ in suitable order. For example the diagonal degree is at most the maximum of
+$i+j$ on the ellipse, namely $\sqrt3y$. A side of degree $l$
+contributes at most $l+1$ outer intervals. Its derivative degree
+bound also enters the winding estimate with a factor $1/2$ and
+the extremum count with another $1/2$. Thus we obtain per half
+\[
+ \pi\sqrt2 E/4+5(1+\sqrt2+\sqrt3)y/4+3 .
+\]
+
+The number of states below $E$ is at least $\pi(y-h)^3/36$ for
+$y\ge h$. Round the ordered nonnegative octant coordinates down
+and add $(1/2,3/2,5/2),(0,1,2)$ or $(1,1,1)$ in increasing order
+for $H,E_0,W$. The lengths are $h=\sqrt{35/4},\sqrt5,\sqrt3$,
+respectively. Indeed for shift $s$ the image $k$ satisfies
+$0\le k_i=\lfloor x_i\rfloor+s_i\le x_i+s_i$, so
+$|k|\le|x|+|s|$. We need no estimate on $|k-x|$.
+For convenience enlarge $\sqrt5$ to $\sqrt6$.
+Use twice the $H$ bound for $X$, since the integral triples
+already give at least the same lower bound as the half-integral
+ones. Each image accounts for volume
+at most one, and boundary equalities have measure zero. Substituting
+$y^3-3hy^2$ for $(y-h)^3$ in the lower bound already gives strict
+exclusion at $y=24$ for $H,X$ and at 40 for $E_0,W$. After division
+by $y^2$ the difference increases. Below these cutoffs enumerate
+the triples exactly and apply first the coarse and then the
+polynomial bounds.
+
+For example, in $H$ the comparison with the coarser bound is
+\[
+ \frac{\pi}{36}(y^3-3hy^2)>
+ \frac{y^3}{8\pi}+\frac12\left(\frac{\pi y^2}8+y+\frac32\right).
+\]
+Doubling both sides deals with $X$. In $E_0$ drop the factor
+$1/2$ on the right and use its smaller $h$. For $W$ the two
+order faces together with the factor $1/2$ in \eqref{face}
+cost just one of the bounds per half above.
+
+\section{An application to the Neumann cube}
+Return to the whole cube $(0,\pi)^3$, now with Neumann conditions.
+Finiteness of the sharp list follows from Pleijel's theorem on
+Lipschitz domains, taking the Robin parameter zero in
+\cite[Theorem 3.1]{GHLS}. How far need one look?
+The eigenvalue $N$ is a sum of three nonnegative squares.
+
+\begin{proposition}\label{cube}
+For $N\ge2$ the number of domains satisfies
+\[
+ \nu\le \frac{N^{3/2}}\pi+\frac{\pi N}{2}
+                +8\lfloor\sqrt N\rfloor+\frac23 .
+\]
+Every Courant-sharp eigenvalue on this cube is at most 50.
+\end{proposition}
+\begin{proof}
+Use $a=4\pi^4/(3N^{3/2})$. Measure volume in units of $3a/4$.
+One face, two incident faces and a vertex triple give volumes at
+least $a/2,a/4,a/8$ by reflection. For a pair of opposite faces
+with no other contacts reflect to period $2\pi$ in their normal
+direction and multiply on a translated period by a half sine.
+Averaging the energy and squared norm over translates adds $1/4$
+to the quotient, since the cross term averages to zero. Some cut
+does at least this well. The original volume is at least
+$a(1+1/(4N))^{-3/2}/2>a/4$.
+
+Each face is a cosine polynomial of quadrant support radius
+$\sqrt N$. By Lemma~\ref{trapped} and the disk calculation there
+are at most $\pi N/4+1$ trapped regions per face. Assign each
+remaining region to an incident nonzero edge interval, and that
+interval to a nonzero endpoint when there is one. A nonzero edge
+polynomial of degree at most $m=\lfloor\sqrt N\rfloor$ leaves at
+most $m-1$ intervals between successive zeros. A zero polynomial
+leaves none.
+
+A trapped region, an unassigned edge interval and a nonzero vertex
+belong to unique domains and account for at most one, two and
+three incident faces. Allow $1/3,2/3,5/6$ respectively. These
+cover the deficits for the configurations with a common vertex.
+For example a nonzero vertex
+pays once for three faces since $1-(a/8)/(3a/4)=5/6$.
+All the face regions assigned to that vertex belong to the
+same domain. The same observation applies along an edge.
+
+What if the three faces have no common vertex? A single vertex
+cannot account for all three. With a vertex we need at least
+one more allowance. Without one, the cheapest possibilities
+are an edge and a face, or three faces separately. Both cost
+one unit. Four or more faces also cost at least one. Two
+opposite faces need two separate allowances, and the period
+cut above guarantees the required volume in this case. Hence
+\[
+ \nu\le\frac{4\pi^3}{3a}+\frac63(\pi N/4+1)
+          +\frac{24}3(m-1)+8\cdot\frac56 .
+\]
+This simplifies to the assertion.
+
+Rounding the positive octant down gives
+$n\ge1+\pi N^{3/2}/6$. The smooth upper bound obtained by replacing
+$m$ by $\sqrt N$ is smaller at 125 and the comparison improves on
+division by $N$ thereafter. Counting ordered nonnegative triples
+below each represented $N<125$ leaves $(N,n)=(50,240)$ as the
+last pair passing the test.
+\end{proof}
+
+There is little room for improvement by changing the three
+allowances. With volume unit $a/t$ write $R_0=\pi^3/a$,
+$F=6(\pi N/4+1)$ and $L=12(m-1)$. Suppose we use one nonnegative price for each
+of the three kinds of contact and require it to work for every
+configuration allowed by these volume estimates. In particular
+give no volume credit for three separate faces without a common
+vertex. Then
+a face on its
+own needs $1-t/2$ and three separate faces need at least $1/3$
+apiece. A single edge or vertex can be all the evidence for a
+pair or a triple of incident faces. These constraints force
+the objective to be at least
+\[
+ tR_0+F\max(1/3,1-t/2)+L(1-t/4)+8(1-t/8).
+\]
+At 50 the left and right slopes at $t=4/3$ are
+$R_0-F/2-L/4-1<0$ and $R_0-L/4-1>0$. The bound just proved
+attains this minimum and still exceeds 240. At $t=1$ the
+allowances $1/2,3/4,7/8$ give
+\[
+ R_0+F/2+3L/4+7=3N^{3/2}/(4\pi)+3\pi N/4+9m+1 .
+\]
+The last surviving pair is $(65,345)$, even if we replace $m$ by
+$\sqrt N$. Count up to 400 as before. Beyond it the lower bound
+wins since $(\pi/6-3/(4\pi))\sqrt N>3\pi/4+9/\sqrt N$.
+
+\paragraph{Can contact area replace the count?}
+Normalize the first eigenvalue to $\pi^2$. A ball and a half ball
+with a flat Neumann face suggest interpolating volume deficit linearly
+in contact area by the inequality
+$4\pi/3-|D|\le(2/3)|S|$, where $S$ is the flat contact. This
+simple interpolation fails.
+
+Cut the unit ball at $z=-1/2$ and keep the upper part. Put
+$s=x^2+y^2$. Take the integer combination in the ancillary
+calculation of the 49 polynomials
+$(1-s-z^2)s^iz^j$, $2i+j\le12$. It vanishes on the spherical
+part. After division by $\pi$ the integral of $s^i z^j$ is
+\[
+ \frac1{i+1}\int_{-1/2}^1 (1-z^2)^{i+1}z^j\dd z.
+\]
+Use $4sP_s^2+P_z^2$ for the energy density. Both forms are rational
+after division by $\pi$. If $Q$ is the quotient, dilate by
+$\sqrt Q/\pi$. The trial quotient is now $\pi^2$ and the computed
+bounds are
+\[
+ |S|<0.595659\pi,\qquad (4\pi/3-|D|)/|S|>0.9016 .
+\]
+The first eigenvalue is at most the trial quotient.
+To bring it up to $\pi^2$ we may have to shrink the cap further.
+Under a dilation by $s$ the ratio has the form $C/s^2-cs$ with
+$C,c>0$, so shrinking can only increase it. This example makes no claim of optimality for a spherical
+cap.
+
+\section{Some exact counts}
+In the mixed problem $W$ at energy 9 the quotient by
+$\prod\sin\theta_i$ is proportional to the second elementary
+symmetric function of the $u_i$. On $\sum u_i=0$ it is
+$-\sum u_i^2/2$. It is positive near both equal-sign corners.
+There are therefore at least three domains, and the first index
+is three. A triple $(k,k,k)$ gives $\binom{k+2}3$ choices of
+ordered sine intervals. At 24 the quotient is proportional to
+\[
+ u_1u_2u_3\big(2\textstyle\sum u_i^2-3\big).
+\]
+In each of the four ordered sign sectors the inner piece is convex
+and the outer piece connected. Increase the absolute coordinates
+towards the corresponding corner along straight segments, stopping
+inside a small convex neighbourhood of that corner. There are
+eight domains. The same argument works for $4\sum u_i^2-9$ in
+place of the last factor at Neumann energy 11 on $C$.
+
+In $E_0$ at 20 the determinant is a Vandermonde in $2u_i^2-1$.
+After ground-state division the factors are the three $u_i+u_j$,
+$i<j$. They are ordered, so the four nonempty sign regions are
+convex. For $H$ let $p,q,r$ be the elementary symmetric functions
+in increasing order of degree. Direct determinant division at
+$75/4,83/4,91/4$ gives respectively
+\[
+ 4q-2p+3,\quad 8r-4q+4p-3,\quad 4p^2-4q-2p-3 .
+\]
+The finite calculation bounds each count by two. Orthogonality
+gives the reverse inequality.
+
+There is a useful check at the fixed line
+$(\pi-t,\pi/2,t)$, $0<t<\pi/2$. At an odd energy in $E_0$ or $W$
+restrict the basis functions to this line. If a combination vanished along the
+whole line, every point of the line would be unavailable for
+detecting invariant domains. Linear independence of the
+restrictions rules this out and implies $I\ge1$ in \eqref{invol}. In $E_0$
+use the cosine determinants before ground-state division.
+For a triple with two even frequencies $a,b$ and one odd
+frequency $k$, the middle angle kills the odd cosine. Adding
+the two outside rows and subtracting them separates the other
+two columns from the odd one. Up to a nonzero constant depending
+on the row the value is
+\[
+ \cos(kt)\big((-1)^{b/2}\cos(at)-(-1)^{a/2}\cos(bt)\big).
+\]
+
+At 101 evaluation at $t=j\pi/24$, $1\le j\le4$, already
+gives a nonsingular matrix. At 125 use $j=2,4,6,7,9$. Take one
+row per basis function and one column per point. Appending a row
+of ones gives an invertible matrix. Solving with right side
+$(0,0,0,0,1)^t$ gives entries
+within $0.001$ of
+\[
+ (0.103,0.245,0.299,0.020,0.334).
+\]
+The five values of any nonzero combination cannot all vanish,
+yet their weighted mean is zero with strictly positive weights.
+Indeed the first four rows have rank four, and the last row
+normalizes the weights to sum to one. A combination of one
+weak sign at the five points would therefore vanish at them
+all. There must be a point of each strict sign on the fixed
+line. They belong to distinct invariant domains. Here $n=109$ and
+$s=55$ in the symmetric sector, so \eqref{invol} gives
+$\nu\le108$. The same conclusion about signs cannot
+be assumed for every level. In $W$ the $(1,8,8)$ permanent at 129
+restricts to $-2\sin^2(8t)$.
+
+\subsection{Ordered cosines in any dimension}
+In the Neumann $C_r$ alcove let the weight consist of $k$ ones
+and $r-k$ zeros. The orbit sum is $2^k e_k(u)$ with $e_k$ the
+elementary symmetric polynomial. It has at least $k+1$ domains.
+Indeed
+\[
+ \frac{1}{(r-k)!}\left(\frac{\dd}{\dd t}\right)^{r-k}
+       \prod_{i=1}^r(t+u_i)
+\]
+has only real roots and constant term $e_k(u)$. As the $u_i$ move the ordered roots move continuously.
+The only way to change the number of negative ones is for one
+to pass through zero. The constant term tells us exactly when
+this is possible.
+Take $j$ entries equal to $-1$, $r-k$ equal to zero and the rest
+equal to 1. For as
+long as the root at zero remains, a differentiation loses one
+copy there. Between the largest negative root and zero it puts
+back the negative root lost at the other end of the negative
+list, by Rolle's theorem. The same count applies on the positive
+side, with an empty list left empty. Together with the repeated
+roots these account for the whole degree, including at the
+last differentiation. Perturb
+into the open alcove. Varying $j$ gives all $k+1$ counts. For
+$k\le\min(r,4)$ the only lower weights are shorter strings of
+ones. Courant gives equality, including the multiple level at
+four when $r\ge4$.
+
+In dimension three an equal cosine triple has $\binom{k+3}3$
+domains, by the ordered intervals. At energies divisible by four
+all three frequencies must be even by reduction modulo four.
+Dilation recovers the frequencies, but adjacent folded pieces
+may still join across a face.
+
+\section{The trace of the phases}
+For $A_{n-1}$ use $n$ unit phases of product one and write $z$
+for their sum. In this section $n$ denotes the number of phases.
+The Neumann root orbit sum is $|z|^2-n$. The Dirichlet alternant
+of weight $\rho$ plus the highest root, divided by the ground
+alternant of weight $\rho$, is $|z|^2-1$. Indeed the adjoint
+representation has the roots and $n-1$ zero weights. Equivalently,
+multiply the ground alternant by the root sum. Folding the
+indices leaves the highest-root term and $n-1$ negative copies
+of the denominator from the negative simple roots.
+
+The unordered phases give precisely the closed alcove. Sort the
+arguments in a period and lower the largest ones by full periods
+until their sum is zero. This gives the unique ordered lift of
+spread at most $2\pi$. A path in a relatively open sign region
+can be perturbed into the open alcove by moving a small distance
+towards a fixed interior point.
+
+\begin{proposition}\label{trace}
+For $n=2,3,4$ the respective domain counts of $|z|^2-n$ are
+$3,4,5$. For $|z|^2-1$ they are $3,4,2$. Both counts are two
+for every $n\ge5$.
+\end{proposition}
+\begin{proof}
+For a positive threshold, each component above it in modulus
+contains an aligned configuration, and each component below it
+contains a zero, provided the threshold is less than $n$.
+The trace $z$ may have many preimages. A path in its image by
+itself gives no path of configurations. Instead work in the
+closed alcove and maximize or minimize on a component closure.
+An extremizer lies on the strict side of the threshold and so
+belongs to the component. Lift it to the torus of labelled
+phases of product one. Small variations there project back
+into the component even when two phases coincide.
+At a critical configuration with $z\ne0$ the imaginary parts
+of $\bar z u$ for the phases $u$ agree and sum to zero. Thus
+the phases are aligned or antipodal. In a nonconstant such
+configuration separate a majority pair to decrease the modulus
+or rotate the two groups relative to each other to increase it,
+keeping product one. Indeed for group sizes $p>q$ the first
+variation changes the length from $p-q$ to $p-q-2(1-\cos t)$
+for small $t$. For the second rotate the groups by $qt,-pt$.
+The squared length becomes $p^2+q^2-2pq\cos((p+q)t)$. Hence it is a saddle.
+
+The unordered zero set is connected for $n\ge3$. First drop the
+product condition. The cases three and four are a rotated regular
+triangle and two antipodal pairs. For $n\ge5$ some four phases
+have sum $R'$ of modulus less than two, since the mean squared
+modulus over four-subsets is $4(n-4)/(n-1)$. To compute the
+mean, the four diagonal terms give four. The ordered
+off-diagonal sum over the whole configuration is $-n$ and
+each term survives with probability $12/(n(n-1))$. If there is no
+antipodal pair yet, move the sum $v$ of the first pair within
+\[
+ |v|\le2,\qquad |R'-v|\le2
+\]
+to zero. The lens is convex. Avoid $0,R'$ until the end and
+approach along a straight segment. A nonzero sum determines an
+unordered unit pair continuously, with a limit along that final
+ray even when $R'=0$. We now have an antipodal pair, and the
+remaining $n-2$ phases sum to zero. The configurations containing a pair form a path-connected
+set. They are the continuous image, on forgetting the chosen
+pair, of a circle times the zero set for $n-2$ phases. This
+proves the induction. In particular, for odd $n$ the regular
+polygon itself has no antipodal pair. Apply the deformation
+also to that polygon and follow its path backwards at the end.
+
+Choose the terminal regular polygon to have product one.
+The path so far preserves the zero sum but its product may
+move round the circle. Lift the product to a continuous
+argument $\beta$ starting at zero. Rotate every phase by
+$-\beta/n$ along the path. The sum stays zero and the product
+is now one throughout. The final rotation is an $n$th root
+of unity and leaves the regular polygon unchanged as a set.
+
+Adjacent aligned configurations are joined by moving one phase
+against the other $n-1$ equal phases. The least modulus along
+the edge is $n-2$, greater than $\sqrt n$ for $n\ge5$ and than
+one for $n\ge4$. This settles the two-domain cases.
+
+For four phases write the arguments as $\pm a\pm b\pm c$ with
+an even number of minus signs, by solving the three linear
+equations after lifting. Then
+\[
+ z=4(\cos a\cos b\cos c-i\sin a\sin b\sin c).
+\]
+H\"older gives $|\Re z/4|^{2/3}+|\Im z/4|^{2/3}\le1$. Equal
+absolute tangents attain equality. To see the rest of a ray,
+observe that $\Im z/\Re z=-\tan a\tan b\tan c$. Multiply
+$\tan a$ by $t$ and divide $\tan b$ by $t$, keeping $c$
+fixed. Starting away from the axes, choose the angles
+continuously in their original quadrants. The product of the
+tangents stays fixed, while $|\cos a|$ tends to zero as
+$t\to\infty$. Thus we stay on the same ray and reach every
+smaller radius. The image is compact, so this also gives the
+origin and the limiting rays on the axes.
+
+On a diagonal put $|\Re z|=|\Im z|=r/\sqrt2$ in
+the inequality. It gives $r\le2$, with equality at equal
+absolute tangents. Thus the diagonal rays stop at radius two. Any path with $|z|>2$ must stay in a single one of the four
+sectors cut out by these rays. Each sector contains just one
+aligned configuration. Since each component contains such a
+configuration there are exactly four. Each component of $|z|<2$
+contains a zero and the zero set is connected, giving just one
+more domain.
+\begin{center}
+\begin{tikzpicture}[scale=.49]
+\def\astcurve{plot[domain=0:360,samples=181,variable=\t] ({4*cos(\t)^3},{4*sin(\t)^3})}
+\fill[accent] \astcurve --cycle;
+\fill[tint] (0,0) circle (2);
+\draw[accent,thick] \astcurve --cycle;
+\draw (0,0) circle (2);
+\foreach \t in {45,135,225,315}\fill (\t:2) circle (.095);
+\node at (0,0) {$-$};
+\foreach \t in {0,90,180,270}\node[white,font=\small] at (\t:2.44) {$+$};
+\node[right] at (4.35,0) {\small $\Re z$};
+\node[right] at (.3,3.75) {\small $\Im z$};
+\end{tikzpicture}
+
+\small The circle $|z|=2$ touches the astroid in four places.
+\end{center}
+For three phases the boundary is $2e^{it}+e^{-2it}$ where two
+phases coincide. Indeed the cubic with roots the phases has
+coefficients $1,-z,\bar z,-1$, so the closed triangle maps
+injectively to the plane. The squared boundary radius is
+$5+4\cos3t$ and its argument increases between cusps. Each of
+the circles of radii one and $\sqrt3$ separates three caps.
+For two phases use $z=2\cos t$, $0<t<\pi$.
+\end{proof}
+
+At a diagonal contact in the four-phase picture three phases
+agree. Along that edge $|z|^2=10+6\cos(4a)$ has a nondegenerate
+minimum at the midpoint. The transverse Hessian is scalar by
+the threefold symmetry and negative since the Laplacian of
+$|z|^2-4$ vanishes there. Folding by conjugation exchanges two
+of the caps. In the $(a,b,c)$ coordinates the original metric is
+$4(\dd a^2+\dd b^2+\dd c^2)$. Thus the angles $2a,2b,2c$
+identify the $A_3$ chamber with the $D_3$ chamber
+$\theta_1>\theta_2>|\theta_3|$, $\theta_1+\theta_2<2\pi$,
+up to an ordering of coordinates. Changing one sign gives
+conjugation and folds it to $B$. This proves the counts five and
+four at energy two required in Theorem~\ref{finite}.
+
+For ranks four through six the Neumann root level is simple with
+first index $r+2$. The fundamental squared norms $k(n-k)/n$ are
+all below two. A sum of two fundamental weights has squared norm
+at least two, with equality only at the opposite ends, by
+$\langle\omega_i,\omega_j\rangle=i(n-j)/n$ for $i\le j$.
+At higher multiplicity the count of one orbit sum alone cannot
+exclude sharpness.
+
+\section{Bounding the remaining eigenspaces}
+It remains to prove strict upper bounds for all real combinations
+at the surviving levels. The following table records the calculation.
+The first four rows start after the face estimates. The last three
+start with the entire stated energy range. The products column
+counts exclusions for which a product count replaces a grid.
+The columns record the method used in the enumeration. In particular
+the 328 boxes at $E_0$, energy 125, count under Grid even though
+the fixed line already settles the question.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & Levels & Sharp & Involution & Products & Grid & Boxes\\
+\midrule
+$H$ &31&2&0&0&29&544\\
+$X$ &45&2&0&0&43&113\\
+$E_0$ &61&2&24&0&35&636\\
+$W$ &72&3&28&2&39&556\\
+\midrule
+$A$ &29&3&9&0&17&436\\
+$B$ &21&3&6&0&12&16\\
+$C$ &44&4&11&3&26&202\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The polynomials and coefficient boxes}
+Use the Neumann orbit sums directly. For $W$ write
+$\sin(k\theta)/\sin\theta$ as the sum of exponentials with
+frequencies $1-k,3-k,\ldots,k-1$. In $H$ first replace angles
+by their complements, so the cosines become half-integral sines
+up to sign. Divide the determinant by the first determinant.
+For $X,E_0$ use the real part of the type $D_3$ alternating sum
+divided by the ground alternant. Expansion over even sign changes
+gives the cosine determinant as its real part, since the product
+of three sines has imaginary coefficient. The denominator has
+frequencies $(2,1,0)$ and is real. In $H$ use signed permutations
+with ground frequencies $(5,3,1)/2$. The removed factors have
+constant sign after a fixed phase change in the open tetrahedron.
+
+For clarity, with $A_v$ the determinant-signed exponential sum
+and $\rho$ the ground weight, multiply $A_\rho$ by the distinct
+orbit sum of $v-\rho$. This gives
+$\sum_{w\in W'(v-\rho)} A_{\rho+w}$ for the relevant reflection
+group $W'$. Fold indices into the chamber with sign and drop
+singular ones. Only $w=v-\rho$ maximizes $\langle\rho,w\rangle$.
+Solving for $A_v/A_\rho$ gives an integer recursion on smaller
+squared norms.
+
+Divide by one of the real coefficients largest in absolute value.
+Use each choice in turn, with that entry one and every other
+entry in $[-1,1]$. Bisect a longest free side, taking the first
+in a tie, until the endpoints agree exactly with a listed box.
+Consume the box and require all branches to terminate and all
+boxes to be consumed. For instance at $C$ energy 50 there are three coefficients.
+One of the starting squares has coefficients $(1,s,t)$ with
+$-1\le s,t\le1$. Its first two children have $s\le0$ and
+$s\ge0$. A function with $s=0$ belongs to both. This overlap
+is harmless since each child must satisfy its own upper bound.
+The endpoints are dyadic. The closed boxes
+include every limiting and singular choice of coefficients.
+
+\subsection{Volumes near the boundary}
+For a cluster of grid pieces of relative volume $v$ keep the
+union of all possible Neumann contacts. A proper subset of the
+faces generates a finite group of order $g$. Charge
+$\lfloor gRv\rfloor$ domains to the cluster. The orders can be
+read from the angles. Two faces at $\pi/m$ have order $2m$.
+Three give the orders of the corresponding vertex groups, obtained
+by signed permutations or ordinary permutations and direct products.
+For example the three-face orders in $C$ are 16 and 48.
+
+For a wholly Neumann tetrahedron a cluster can meet all four faces.
+Continue its nodal restriction by even reflections to a translation
+cell of $w$ alcoves. In unit lattice coordinates $t$ on a translated
+cell multiply by $\prod\sin(\pi t_i)$. Average squared norm and
+energy over the translations. Cross terms integrate to zero and
+the mean energy divided by the mean squared norm is
+$E+\delta$, where $\delta=\sum|b_i|^2/4$ for the dual basis of
+the lattice in units of $2\pi$. Some translate has quotient no
+larger, with positive norm. Faber--Krahn on this cut cell justifies
+the replacement
+\[
+ g=w(1+\delta/E)^{3/2},\qquad
+ (w,\delta)=(24,5/8),(48,11/16),(48,3/4)
+\]
+in $A,B,C$. Take the three fundamental weights in $A$, two unit
+vectors and the all-half vector in $B$, and the standard basis in
+$C$.
+
+Use mesh $1/m$ in the ordered coordinates $\theta_i/\pi$ or in
+$(\theta_i-\theta_4)/(2\pi)$ in $A$. A piece with weakly decreasing
+lower indices and tied runs of lengths $h_i$ has weight
+$6/\prod h_i!$ by permutation of the ties. The sum is $m^3$.
+Reflect the first coordinate across one to double both the pieces
+and total in $B,X$. Flag an order face at tied indices and an end
+at its extreme index. Interchange the two upper mirror flags on
+the reflected half of $B$. Any open nonzero trace approaches
+pieces carrying its flag. On an order face choose a trace point
+at which the common coordinate is strictly between successive
+grid values. On an end face take the adjacent row of pieces.
+For example on $C$ a cluster touching just the two order
+faces uses $g=6$. Adding the lower end gives all permutations
+and independent sign changes, raising $g$ to 48.
+
+\subsection{Checking signs}
+Write the Fourier angles as $2\pi t/D$ in these grid coordinates,
+using $D=2$ for $W,C$ and 4 otherwise. Put $\eta=(2\pi/(Dm))^2/8$.
+Linear interpolation in one angle has one-sided error bounded by
+$\eta\max(0,\sup(-G''))$. Telescope the three interpolations on
+a full cube, using positivity, to get
+\[
+ \sup G\le\max_{\rm corners} G+
+       \sum_{i=1}^3\max(0,\sup(-\eta\partial_{ii}G)).
+\]
+Iterate to derivatives of order $2p$. The total omitted correction
+is at most $\eta^{p+1}\sum_k |a_k||k|^{2p+2}$ by the multinomial
+formula, since taking positive part is 1-Lipschitz. For instance the factor
+$k_1^2k_2^2$ arises along two paths of length two, according
+as the first or second coordinate was differentiated first.
+The corner array can be shared but both paths enter the bound.
+Use absolute amplitudes valid on the entire coefficient box. Test $G$ and
+$-G$ with $p=2$ and require strict negativity for a conclusion.
+
+Arb certifies integer sine and cosine tables modulo $Dm$ with
+error less than one scaled unit. A dot product then costs at most
+its absolute multiplier sum in those units. Check that the scaled
+absolute sum fits a signed 64-bit word. Convert outwards, take
+interval endpoint extrema and use directed double arithmetic
+with contraction disabled. Joins across grid faces use decreasing
+root indices and retry failed atomic updates. Accumulate volumes
+and flags afterwards, checking integer ranges and using rational
+upper bounds for the real factors in the floors. These checks
+assume correct ball arithmetic and CUDA operations.
+
+Join adjacent pieces of like definite sign. Convexity connects
+interior points across their shared face. An open sign path can
+avoid grid edges and vertices. Consequently each of the following
+is an upper bound.
+\begin{itemize}
+\item Keep any $K$ definite components. Add to $K$ the bound
+\eqref{face} for the remaining volume in a mixed problem, or use
+the translated-cell bound for the remaining Neumann volume.
+\item Keep all definite components. Charge the undecided clusters
+separately by their volumes and flags.
+\item For each sign delete pieces definitely of the other sign.
+In each surviving cluster of relative volume $v$ with $k$ definite
+components occupying fraction $a'$ of the whole tetrahedron, use
+\[
+ \min\{\lfloor gRv\rfloor,\ k+\lfloor gR(v-a')\rfloor\}.
+\]
+The first estimate gives the cluster all its available
+volume. For the second, count up to $k$ domains meeting
+the definite components. A domain missing them has none of
+their volume available to it. In either case allowing every
+flag of the larger cluster can only increase the charge.
+Sum over clusters and signs.
+\end{itemize}
+
+One improvement is useful in narrow regions. Mark a piece for
+a sign when every point of that sign in the piece can reach a
+retained component of the same sign. Both marks hold in retained
+pieces. Test each first derivative as above with $p=1$, using
+the amplitudes of the derivative in the remainder. A positive
+derivative sends positive points forward and negative points
+backward, provided the corresponding neighbour exists and already
+has the mark. Reverse directions for a negative derivative.
+
+Start inside the cube. A point on a grid face can first be moved
+there within a small ball of strict sign in the open tetrahedron.
+For a step towards an order wall the neighbour exists only if
+the relevant lower indices differ by at least one. At the common
+face the moving coordinate is a grid value and the other
+coordinate is strictly between grid values. Thus they cannot
+tie. The same proof applies in the reflected half of $B$.
+At the seam $\theta_1=\pi$ both upper inequalities are strict
+since $\theta_2<\pi$. The derivative test holds up to the face,
+so continuity carries the sign into the marked neighbour.
+After twelve passes charge the clusters missing one or both marks.
+For $A,B,C$ also apply the translated-cell bound to their combined
+volume, adding $K$ in either case. No stabilization is needed.
+
+For instance $E=50$ on $C$ has triples $(0,1,7),(0,5,5),(3,4,5)$.
+The first label is 59. The calculation covers all 141 boxes for
+this level, including the combinations with vanishing coefficients.
+This is the last level tested on the ordered Neumann cube. The
+cutoff in Proposition~\ref{cube} applies to the whole cube and
+does not extend this range.
+
+\paragraph{Reproduction.}
+Run \texttt{python -B verify.py} in the ancillary directory with
+assertions enabled, using NumPy, SymPy, python-flint and CuPy with
+CUDA. The option \texttt{-{}-list} prints the results level by level.
+The seven rows of the table correspond in order to
+\texttt{H3, X3, E3, W3, Y3, Z3, N3}. The program reconstructs
+the levels, face allowances, symmetry tests and box coverage,
+and recomputes the bounds. All 2,503 boxes give strict exclusions.
+Together with the explicit counts this proves
+Theorems~\ref{mixed} and~\ref{finite}.
+
+\paragraph{Disclosure.} Generative artificial intelligence was used in the development, implementation, and prototyping of code, but not in the ideas behind the application of the code.
+
+\newpage
+\begin{thebibliography}{9}
+\raggedright
+\item[]\textit{Where an arXiv version is listed, numbered references follow that version.}
+\bibitem{Ber} P. H. B\'erard, Spectres et groupes cristallographiques I.
+Domaines euclidiens, \emph{Invent. Math.} \textbf{58} (1980), 179--199.
+\doi{10.1007/BF01403168}.
+\bibitem{Bern} D. N. Bernshtein, The number of roots of a system
+of equations, \emph{Funct. Anal. Appl.} \textbf{9} (1975), 183--185.
+\doi{10.1007/BF01075595}.
+\bibitem{GHLS} K. Gittins, A. Hassannezhad, C. L\'ena and D. Sher,
+Nodal counts for the Robin problem on Lipschitz domains,
+\emph{Pure Appl. Funct. Anal.} \textbf{11} (2026), 879--920.
+\arxiv{2411.11427v2}.
+\bibitem{HPS} B. Helffer and M. Persson Sundqvist, Nodal domains
+in the square---the Neumann case, \emph{Mosc. Math. J.} \textbf{15} (2015), 455--495.
+\doi{10.17323/1609-4514-2015-15-3-455-495}. \arxiv{1410.6702v3}.
+\bibitem{HU} Y. Hoshikawa and H. Urakawa, Affine Weyl groups and the boundary value eigenvalue problems of the Laplacian,
+\emph{Interdiscip. Inform. Sci.} \textbf{16} (2010), 93--109. \doi{10.4036/iis.2010.93}.
+\bibitem{KP} A. Klimyk and J. Patera, (Anti)symmetric multivariate
+trigonometric functions and corresponding Fourier transforms,
+\emph{J. Math. Phys.} \textbf{48} (2007), 093504.
+\doi{10.1063/1.2779768}. \arxiv{0705.4186v2}.
+\bibitem{PS} P. Philippon and M. Sombra, A refinement of the
+Kushnirenko--Bernstein estimate, \emph{Adv. Math.} \textbf{218} (2008), 1370--1418.
+\doi{10.1016/j.aim.2008.03.019}. \arxiv{0709.3306v2}.
+\end{thebibliography}
+\end{document}
